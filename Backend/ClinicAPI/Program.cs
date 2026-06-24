@@ -94,7 +94,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ClinicDbContext>();
     db.Database.Migrate();
-    await DbSeeder.SeedDoctorsAsync(db);
+    await DbSeeder.SeedAsync(db);
 }
 
 if (app.Environment.IsDevelopment())
