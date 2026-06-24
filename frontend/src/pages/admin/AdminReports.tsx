@@ -103,7 +103,7 @@ export function AdminReports() {
           <CardContent className="space-y-5">
             {[
               { label: 'Completed', value: apptStats?.completed ?? 0, icon: CheckCircle2, color: 'text-emerald-600', bg: 'bg-emerald-50', bar: 'bg-emerald-500' },
-              { label: 'Scheduled', value: apptStats?.scheduled ?? 0, icon: Clock,        color: 'text-[var(--color-primary)]', bg: 'bg-[var(--color-primary-50)]', bar: 'bg-teal-500' },
+              { label: 'Scheduled', value: apptStats?.scheduled ?? 0, icon: Clock,        color: 'text-[var(--color-primary)]', bg: 'bg-[var(--color-primary-50)]', bar: 'bg-indigo-500' },
               { label: 'Cancelled', value: apptStats?.cancelled ?? 0, icon: XCircle,      color: 'text-red-600',    bg: 'bg-red-50',     bar: 'bg-red-500' },
               { label: 'No Show',   value: apptStats?.noShow ?? 0,    icon: UserX,        color: 'text-amber-600',  bg: 'bg-amber-50',   bar: 'bg-amber-500' },
             ].map(({ label, value, icon: Icon, color, bg, bar }) => (
