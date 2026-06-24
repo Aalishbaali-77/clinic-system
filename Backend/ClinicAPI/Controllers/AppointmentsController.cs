@@ -12,10 +12,33 @@ namespace ClinicAPI.Controllers
     public class AppointmentsController : ControllerBase
     {
         private readonly IAppointmentService _appointmentService;
+        private readonly ISlotService _slotService;
 
-        public AppointmentsController(IAppointmentService appointmentService)
+        public AppointmentsController(IAppointmentService appointmentService, ISlotService slotService)
         {
             _appointmentService = appointmentService;
+            _slotService = slotService;
+        }
+
+        // GET /api/appointments/available-slots?doctorId=1&date=2026-07-15
+        [AllowAnonymous]
+        [HttpGet("available-slots")]
+        public async Task<IActionResult> GetAvailableSlots([FromQuery] int doctorId, [FromQuery] string date)
+        {
+            if (!DateOnly.TryParseExact(date, "yyyy-MM-dd", out var parsedDate))
+                return BadRequest(new { message = "Invalid date format. Use yyyy-MM-dd." });
+
+            var (doctorExists, slots) = await _slotService.GetAvailableSlots(doctorId, parsedDate);
+
+            if (!doctorExists)
+                return NotFound(new { message = "Doctor not found or is inactive." });
+
+            return Ok(new AvailableSlotsResponse
+            {
+                DoctorId       = doctorId,
+                Date           = date,
+                AvailableSlots = slots.Select(t => t.ToString("HH:mm")).ToList()
+            });
         }
 
         // GET /api/appointments

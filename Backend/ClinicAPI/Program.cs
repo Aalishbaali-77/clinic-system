@@ -52,6 +52,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<ISlotService, SlotService>();
 
 // ── Controllers & Swagger ────────────────────────────────────────────────────
 builder.Services.AddControllers();
