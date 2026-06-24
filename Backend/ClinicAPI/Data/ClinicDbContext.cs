@@ -12,6 +12,7 @@ namespace ClinicAPI.Data
         public DbSet<Patient> Patients => Set<Patient>();
         public DbSet<Appointment> Appointments => Set<Appointment>();
         public DbSet<Prescription> Prescriptions => Set<Prescription>();
+        public DbSet<ClinicSettings> ClinicSettings => Set<ClinicSettings>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

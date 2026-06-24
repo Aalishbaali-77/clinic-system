@@ -55,6 +55,7 @@ builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<ISlotService, SlotService>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IPrescriptionService, PrescriptionService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
 
 // ── Controllers & Swagger ────────────────────────────────────────────────────
 builder.Services.AddControllers();

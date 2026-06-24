@@ -7,6 +7,23 @@ namespace ClinicAPI.Data
     {
         public static async Task SeedDoctorsAsync(ClinicDbContext db)
         {
+            // Seed default clinic settings if none exist
+            if (!await db.ClinicSettings.AnyAsync())
+            {
+                db.ClinicSettings.Add(new ClinicSettings
+                {
+                    Id            = 1,
+                    ClinicName    = "City Health Clinic",
+                    ClinicPhone   = "555-0000",
+                    ClinicEmail   = "contact@cityhealthclinic.com",
+                    ClinicAddress = "123 Main Street, Springfield",
+                    OpenTime      = new TimeOnly(9, 0),
+                    CloseTime     = new TimeOnly(17, 0),
+                    UpdatedAt     = DateTime.UtcNow
+                });
+                await db.SaveChangesAsync();
+            }
+
             if (await db.Doctors.AnyAsync())
                 return;
 
