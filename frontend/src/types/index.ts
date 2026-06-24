@@ -111,6 +111,24 @@ export interface RegisterRequest {
   role: 'Patient' | 'Doctor'
 }
 
+export interface AppointmentStats {
+  totalAppointments: number
+  scheduled: number
+  completed: number
+  cancelled: number
+  noShow: number
+}
+
+export interface PatientStats {
+  totalPatients: number
+  newThisMonth: number
+}
+
+export interface DoctorStats {
+  totalDoctors: number
+  activeDoctors: number
+}
+
 export interface ApiError {
   message: string
   errors?: Record<string, string[]>
